@@ -1,0 +1,226 @@
+:root {
+    --primary-color: #1db954; /* Spotify Green */
+    --bg-color: #121212;
+    --card-bg: #181818;
+    --text-color: #ffffff;
+    --text-secondary: #b3b3b3;
+    --hover-color: #282828;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Player Section */
+.music-player {
+    padding: 30px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+.album-art img {
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.song-details h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.song-details p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+/* Progress Bar */
+.progress-container {
+    margin-bottom: 20px;
+}
+
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+#progress-bar {
+    width: 100%;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+#shuffle, #repeat {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+button.active {
+    color: var(--primary-color) !important;
+}
+
+.play-btn {
+    background-color: white;
+    color: black;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.play-btn:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Volume */
+.volume-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+#volume-slider {
+    width: 100px;
+    accent-color: var(--primary-color);
+}
+
+/* Lyrics Section */
+.lyrics-section {
+    padding: 20px;
+    background-color: #1a1a1a;
+    border-bottom: 1px solid #333;
+    max-height: 250px;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.lyrics-section h3 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+#lyrics-text {
+    line-height: 1.6;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    white-space: pre-line; /* Isse lyrics ki lines sahi se dikhengi */
+}
+
+/* Playlist Section */
+.playlist-section {
+    padding: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.playlist-section h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+#playlist {
+    list-style: none;
+}
+
+.playlist-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 5px;
+}
+
+.playlist-item:hover {
+    background-color: var(--hover-color);
+}
+
+.playlist-item.active {
+    background-color: rgba(29, 185, 84, 0.2);
+    border-left: 4px solid var(--primary-color);
+}
+
+.item-info .item-title {
+    display: block;
+    font-weight: bold;
+}
+
+.item-info .item-artist {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.item-duration {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    align-self: center;
+}
+
+/* Scrollbar styling */
+.playlist-section::-webkit-scrollbar {
+    width: 6px;
+}
+.playlist-section::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 10px;
+}
